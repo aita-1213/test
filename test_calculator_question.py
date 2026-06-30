@@ -73,12 +73,13 @@ class TestCalculatorQuestion:
     # 引数の calculator を忘れずに使いましょう。
     def test_divide_0で割った場合_ZeroDivisionErrorになること(self, calculator):
         # TODO: with pytest.raises(ZeroDivisionError): の下に適切な処理を書く
-        pass
+        with pytest.raises(ZeroDivisionError):
+            calculator.divide(10, 0)
 
     # 課題10: 複数のデータを一気にテストする @pytest.mark.parametrize を使ってみましょう。
     # 以下のコメントアウト（括弧とクォーテーション）を外して実行し、3パターンの計算が一度にテストされることを確認してください。
     # ※引数の最後に「calculator」を入れるのがルールです（self の後、parametrize の引数の後ろ）。
-    """
+    
     @pytest.mark.parametrize("a, b, expected", [
         (2, 3, 5),
         (10, 20, 30),
@@ -86,4 +87,4 @@ class TestCalculatorQuestion:
     ])
     def test_add_複数パターンを渡した場合_期待値になること(self, a, b, expected, calculator):
         assert calculator.add(a, b) == expected
-    """
+    
